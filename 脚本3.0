@@ -1,0 +1,305 @@
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local TopBar = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local CloseButton = Instance.new("TextButton")
+local LeftPanel = Instance.new("Frame")
+local RightPanel = Instance.new("Frame")
+local FunctionButton = Instance.new("TextButton")
+local ScriptButton = Instance.new("TextButton")
+local AuthorButton = Instance.new("TextButton")
+
+ScreenGui.Name = "HelloUI"
+ScreenGui.Parent = game:GetService("CoreGui") 
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling 
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 45) 
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.3, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 350, 0, 250) 
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.ClipsDescendants = true 
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 6)
+MainCorner.Parent = MainFrame
+
+TopBar.Name = "TopBar"
+TopBar.Parent = MainFrame
+TopBar.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+TopBar.BorderSizePixel = 0
+TopBar.Size = UDim2.new(1, 0, 0, 30)
+
+local TopCorner = Instance.new("UICorner")
+TopCorner.CornerRadius = UDim.new(0, 6)
+TopCorner.Parent = TopBar
+
+Title.Name = "Title"
+Title.Parent = TopBar
+Title.BackgroundTransparency = 1.0
+Title.Size = UDim2.new(0.8, 0, 1, 0)
+Title.Font = Enum.Font.GothamBold 
+Title.Text = "hello☠️"
+Title.TextColor3 = Color3.fromRGB(255, 85, 85) 
+Title.TextSize = 18
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.Position = UDim2.new(0.05, 0, 0, 0)
+
+CloseButton.Name = "CloseButton"
+CloseButton.Parent = TopBar
+CloseButton.BackgroundColor3 = Color3.fromRGB(255, 60, 60)
+CloseButton.BorderSizePixel = 0
+CloseButton.Position = UDim2.new(0.85, 0, 0.15, 0)
+CloseButton.Size = UDim2.new(0, 22, 0, 22)
+CloseButton.Font = Enum.Font.GothamBold
+CloseButton.Text = "×" 
+CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseButton.TextSize = 18
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(1, 0)
+CloseCorner.Parent = CloseButton
+
+LeftPanel.Name = "LeftPanel"
+LeftPanel.Parent = MainFrame
+LeftPanel.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+LeftPanel.BorderSizePixel = 0
+LeftPanel.Position = UDim2.new(0, 0, 0, 30)
+LeftPanel.Size = UDim2.new(0.3, 0, 0.9, 0)
+
+RightPanel.Name = "RightPanel"
+RightPanel.Parent = MainFrame
+RightPanel.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+RightPanel.BorderSizePixel = 0
+RightPanel.Position = UDim2.new(0.3, 0, 0, 30)
+RightPanel.Size = UDim2.new(0.7, 0, 0.9, 0)
+
+local buttonHeight = 0.25
+local buttonSpacing = 0.05
+
+FunctionButton.Name = "FunctionButton"
+FunctionButton.Parent = LeftPanel
+FunctionButton.BackgroundColor3 = Color3.fromRGB(55, 55, 60)
+FunctionButton.BorderSizePixel = 0
+FunctionButton.Position = UDim2.new(0.1, 0, buttonSpacing, 0)
+FunctionButton.Size = UDim2.new(0.8, 0, buttonHeight, 0)
+FunctionButton.Font = Enum.Font.Gotham
+FunctionButton.Text = "功能"
+FunctionButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+FunctionButton.TextSize = 14
+FunctionButton.AutoButtonColor = false 
+
+local ButtonCorner = Instance.new("UICorner")
+ButtonCorner.CornerRadius = UDim.new(0, 4)
+ButtonCorner.Parent = FunctionButton
+
+ScriptButton.Name = "ScriptButton"
+ScriptButton.Parent = LeftPanel
+ScriptButton.BackgroundColor3 = Color3.fromRGB(55, 55, 60)
+ScriptButton.BorderSizePixel = 0
+ScriptButton.Position = UDim2.new(0.1, 0, buttonSpacing*2 + buttonHeight, 0)
+ScriptButton.Size = UDim2.new(0.8, 0, buttonHeight, 0)
+ScriptButton.Font = Enum.Font.Gotham
+ScriptButton.Text = "脚本"
+ScriptButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ScriptButton.TextSize = 14
+ScriptButton.AutoButtonColor = false
+
+local ScriptCorner = Instance.new("UICorner")
+ScriptCorner.CornerRadius = UDim.new(0, 4)
+ScriptCorner.Parent = ScriptButton
+
+AuthorButton.Name = "AuthorButton"
+AuthorButton.Parent = LeftPanel
+AuthorButton.BackgroundColor3 = Color3.fromRGB(55, 55, 60)
+AuthorButton.BorderSizePixel = 0
+AuthorButton.Position = UDim2.new(0.1, 0, buttonSpacing*3 + buttonHeight*2, 0)
+AuthorButton.Size = UDim2.new(0.8, 0, buttonHeight, 0)
+AuthorButton.Font = Enum.Font.Gotham
+AuthorButton.Text = "作者QQ"
+AuthorButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+AuthorButton.TextSize = 14
+AuthorButton.AutoButtonColor = false
+
+local AuthorCorner = Instance.new("UICorner")
+AuthorCorner.CornerRadius = UDim.new(0, 4)
+AuthorCorner.Parent = AuthorButton
+
+local function setupButtonHover(button)
+    button.MouseEnter:Connect(function()
+        game:GetService("TweenService"):Create(
+            button,
+            TweenInfo.new(0.2),
+            {BackgroundColor3 = Color3.fromRGB(70, 70, 75)}
+        ):Play()
+    end)
+    
+    button.MouseLeave:Connect(function()
+        game:GetService("TweenService"):Create(
+            button,
+            TweenInfo.new(0.2),
+            {BackgroundColor3 = Color3.fromRGB(55, 55, 60)}
+        ):Play()
+    end)
+    
+    button.MouseButton1Down:Connect(function()
+        game:GetService("TweenService"):Create(
+            button,
+            TweenInfo.new(0.1),
+            {BackgroundColor3 = Color3.fromRGB(40, 40, 45)}
+        ):Play()
+    end)
+    
+    button.MouseButton1Up:Connect(function()
+        game:GetService("TweenService"):Create(
+            button,
+            TweenInfo.new(0.1),
+            {BackgroundColor3 = Color3.fromRGB(70, 70, 75)}
+        ):Play()
+    end)
+end
+
+setupButtonHover(FunctionButton)
+setupButtonHover(ScriptButton)
+setupButtonHover(AuthorButton)
+
+CloseButton.MouseEnter:Connect(function()
+    game:GetService("TweenService"):Create(
+        CloseButton,
+        TweenInfo.new(0.2),
+        {BackgroundColor3 = Color3.fromRGB(255, 80, 80)}
+    ):Play()
+end)
+
+CloseButton.MouseLeave:Connect(function()
+    game:GetService("TweenService"):Create(
+        CloseButton,
+        TweenInfo.new(0.2),
+        {BackgroundColor3 = Color3.fromRGB(255, 60, 60)}
+    ):Play()
+end)
+
+CloseButton.MouseButton1Click:Connect(function()
+    game:GetService("TweenService"):Create(
+        MainFrame,
+        TweenInfo.new(0.2),
+        {Size = UDim2.new(0, 0, 0, 0)}
+    ):Play()
+    wait(0.2)
+    ScreenGui:Destroy()
+end)
+
+local function clearRightPanel()
+    for _, child in ipairs(RightPanel:GetChildren()) do
+        child:Destroy()
+    end
+结束
+
+local function createToggle(name, position, defaultState, callback)
+本地帧=Instance.new(“帧”)
+本地标签=Instance.new("TextLabel")
+本地切换=Instance.new("TextButton")
+    
+frame.Name=name.."Frame"
+frame.Parent=RightPanel
+frame.BackgroundColor3=Color3.fromRGB(50，50，55)
+frame.BorderSizePixel=0
+frame.Position=position
+frame.Size=UDim2.new(0.9，0，0.15，0)
+    
+本地frameCorner=Instance.new("UICorner")
+frameCorner.CornerRadius=UDim.new(0，4)
+frameCorner.Parent=frame
+    
+label.Name=name.."标签"
+label.Parent=框架
+label.BackgroundTransparency=1.0
+label.Position=UDim2.new(0.05，0，0，0)
+label.Size=UDim2.new(0.6，0，1，0)
+label.Font=枚举.Font.Gotham
+label.text=名称
+label.TextColor3=Color3.fromRGB(255，255，255)
+label.TextSize=14
+label.TextXAlignment=枚举.TextXAlignment.Left
+    
+toggle.Name=name.."Toggle"
+toggle.Parent=frame
+toggle.BackgroundColor3=defaultState和Color3.fromRGB(85、170、85)或Color3.fromRGB(80、80、80)
+toggle.Position=UDim2.new(0.7，0，0.2，0)
+toggle.Size=UDim2.new(0.25，0，0.6，0)
+toggle.Font=枚举.Font.GothamBold
+toggle.Text=defaultState and"开启"或"关闭"
+toggle.TextColor3=Color3.fromRGB(255，255，255)
+toggle.TextSize=14
+toggle.AutoButtonColor=false
+    
+本地toggleCorner=Instance.new("UICorner")
+toggleCorner.CornerRadius=UDim.new(1，0)
+    toggleCorner.Parent = toggle
+    
+    local state = defaultState
+    
+    toggle.MouseButton1Click:Connect(function()
+        state = not state
+        if state then
+            game:GetService("TweenService"):Create(
+                toggle,
+                TweenInfo.new(0.2),
+                {BackgroundColor3 = Color3.fromRGB(85, 170, 85)}
+            ):Play()
+            toggle.Text = "开启"
+        else
+            game:GetService("TweenService"):Create(
+                toggle,
+                TweenInfo.new(0.2),
+                {BackgroundColor3 = Color3.fromRGB(80, 80, 80)}
+            ):Play()
+            toggle.Text = "关闭"
+        end
+        callback(state)
+    end)
+    
+    return {frame = frame, toggle = toggle, state = state}
+end
+
+local function createSlider(name, position, minValue, maxValue, defaultValue, callback)
+    local frame = Instance.new("Frame")
+    local label = Instance.new("TextLabel")
+    local valueBox = Instance.new("TextBox")
+    local slider = Instance.new("Frame")
+    local fill = Instance.new("Frame")
+    local button = Instance.new("TextButton")
+    
+    frame.Name = name .. "Frame"
+    frame.Parent = RightPanel
+    frame.BackgroundColor3 = Color3.fromRGB(50, 50, 55)
+    frame.BorderSizePixel = 0
+    frame.Position = position
+    frame.Size = UDim2.new(0.9, 0, 0.15, 0)
+    
+    local frameCorner = Instance.new("UICorner")
+    frameCorner.CornerRadius = UDim.new(0, 4)
+    frameCorner.Parent = frame
+    
+    label.Name = name .. "Label"
+label.Parent=框架
+label.BackgroundTransparency=1.0
+label.Position=UDim2.new(0.05，0，0，0)
+label.Size=UDim2.new(0.4，0，1，0)
+label.Font=枚举.Font.Gotham
+label.text=名称
+label.TextColor3=Color3.fromRGB(255，255，255)
+label.TextSize=14
+label.TextXAlignment=枚举.TextXAlignment.Left
+    
+valueBox.Name=name.."值"
+valueBox.Parent=frame
+valueBox.BackgroundColor3=Color3.fromRGB(60，60，65)
+valueBox.Position=UDim2.new(0.5，0，0.2，0)
+valueBox.Size=UDim2.new(0.2，0，0.6，0)
+valueBox.Font=枚举.Font.Gotham
+valueBox.Text=tosstring(默认值)
+    valueBox.TextColor3 = Color3.fromRGB(255
